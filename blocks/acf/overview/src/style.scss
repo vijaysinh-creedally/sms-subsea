@@ -1,0 +1,91 @@
+@import "../../../../assets/sass/base/variables";
+@import "../../../../assets/sass/base/mixins";
+
+.overview {
+    padding: 7.5rem 0;
+    overflow: hidden;
+
+    @include media-down(mdx) {
+        padding: 5rem 0 !important;
+    }
+
+    &__columns {
+        position: relative;
+        gap: 2.5rem !important;
+        max-width: 70rem;
+        margin: 0 auto;
+        width: 100%;
+
+        @include media-down(mdx) {
+            gap: 5rem !important;
+        }
+    }
+
+    &__content {
+        width: 100%;
+
+        @include media-up(xl) {
+            width: 50%;
+        }
+    }
+
+    & .acf-innerblocks-container {
+        position: relative;
+        z-index: 2;
+    }
+
+    // Numbered section label; !important beats the margin saved inline on the heading
+    &__title {
+        @include section-label;
+        color: $text-primary !important;
+        margin-bottom: 1rem !important;
+
+        // Labels are one line: ignore line breaks saved in the heading content
+        br {
+            display: none;
+        }
+    }
+
+    &__text {
+        font-size: $h5-font-size;
+        color: $text-primary;
+        margin: 0;
+        font-weight: 400;
+        line-height: 1.7;
+        letter-spacing: 0;
+    }
+
+    &__image-wrapper {
+        width: 100%;
+        position: relative;
+
+        @include media-up(xl) {
+            width: 50%;
+        }
+
+        & img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__image {
+        position: relative;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+    }
+
+    &--fit-image {
+        .overview__image-wrapper {
+            max-height: max-content;
+        }
+
+        .overview__image {
+            height: auto;
+            object-fit: contain;
+        }
+    }
+}

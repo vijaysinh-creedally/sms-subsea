@@ -1,0 +1,146 @@
+.gfield {
+
+    .ginput_container {
+
+        position: relative;
+
+        & .clear-btn {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            cursor: pointer;
+            display: none;
+            color: $white;
+        }
+
+        & input {
+            padding-right: 1.875rem;
+        }
+    }
+
+    &.inquiry__field-has-focus {
+
+        & .clear-btn {
+            display: block;
+        }
+    }
+}
+
+.dropdown-item {
+    display: block;
+    padding: 1.375rem 1.4375rem;
+    margin: 0;
+    border-radius: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:hover {
+        cursor: pointer;
+    }
+
+    & span {
+        font-size: 1.125rem;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0;
+        font-family: $font-raleway;
+        color: $text-primary;
+    }
+
+    &-wrapper {
+        position: relative !important;
+        width: 100%;
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1.2;
+        -webkit-tap-highlight-color: transparent;
+
+        .dropdown-items {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: calc(100% + 1.25rem);
+            width: 100%;
+            max-height: 16.25rem;
+            overflow-y: auto;
+            box-sizing: border-box;
+            background: $white; // flat, square, hairline
+            border: 0.0625rem solid $rule-light;
+            border-radius: 0;
+            padding: 1.375rem 1.4375rem;
+            z-index: 1200;
+            flex-direction: column;
+
+            &.open {
+                display: flex;
+                gap: 0.625rem;
+            }
+        }
+
+        &.open {
+            .dropdown-item-trigger::after {
+                transform: translateY(-50%) rotate(180deg) !important;
+            }
+        }
+    }
+
+    &-trigger {
+        font-size: $h6-font-size !important;
+        font-weight: 400 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.06em !important; // matches the other field labels
+        line-height: 1.4 !important;
+        color: $white !important;
+        border-radius: 0 !important;
+        border: 0.125rem solid $stroke !important;
+        background: rgba(2, 0, 7, 0.8) !important;
+        padding: 0.75rem 1.25rem !important;
+        padding-left: 3.375rem !important;
+        height: 3.75rem !important;
+        display: flex !important;
+        align-items: center !important;
+        position: relative;
+
+        &[data-placeholder="true"] {
+            color: $white;
+        }
+
+        &:focus {
+            outline: none !important;
+            border: 0.125rem solid $white !important; // visible focus on the dark form
+        }
+
+        &::after {
+            content: "";
+            position: absolute !important;
+            top: 50% !important;
+            right: 1rem !important;
+            transform: translateY(-50%) rotate(0deg) !important;
+            width: 1.5rem !important;
+            height: 1.5rem !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-image: url('/assets/images/dropdown-arrow.svg') !important;
+            pointer-events: none !important;
+            transition: transform 0.3s ease !important;
+        }
+
+        &::before {
+            content: "";
+            position: absolute !important;
+            top: 50% !important;
+            left: 1rem !important;
+            transform: translateY(-50%) !important;
+            width: 1.5rem !important;
+            height: 1.5rem !important;
+            background-size: contain !important;
+            background-repeat: no-repeat !important;
+            background-image: url('/assets/images/dropdown-item-left.svg') !important;
+        }
+    }
+}

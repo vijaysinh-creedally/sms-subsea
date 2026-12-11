@@ -1,0 +1,18 @@
+// Button block styles.
+// Square corners, one red, an arrow on primary actions – see base/_mixins.scss.
+
+.wp-block-button__link {
+	border-radius: 0 !important;
+}
+
+.is-style-sms-primary {
+	& .wp-block-button__link {
+		@include button-primary;
+	}
+}
+
+.is-style-sms-secondary {
+	& .wp-block-button__link {
+		@include button-outline-light;
+	}
+}

@@ -1,0 +1,105 @@
+@import '../../../../assets/sass/base/variables';
+@import '../../../../assets/sass/base/mixins';
+
+.testimonial {
+    padding: 5rem 0;
+    background: $navy;
+    position: relative;
+    overflow: hidden;
+
+    &__wrapper {
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+
+    }
+
+    &__icon {
+        display: flex;
+        justify-content: center;
+        padding-bottom: 2.5rem;
+
+        img {
+            width: 5.375rem;
+            height: 4.625rem;
+            display: block;
+
+            @include media-down(lg) {
+                width: 3.4375rem; 
+                height: 3rem;
+            }
+        }
+    }
+
+    // Numbered section label, centred over the quote
+    &__label {
+        @include section-label($red-on-dark);
+        display: inline-block;
+        text-align: center !important;
+        color: $white !important;
+        margin-bottom: 1rem !important;
+    }
+
+    &__heading {
+        font-weight: 700;
+        font-family: $font-raleway;
+        color: $white;
+        letter-spacing: 0.02em;
+        font-size: $h2-font-size;
+        text-transform: uppercase;
+        line-height: 1.4;
+        margin: 0;
+        padding-bottom: 2.5rem;
+    }
+
+    &__text {
+        max-width: 100%;
+        font-size: 1.125rem;
+        font-style: normal;
+        font-weight: 400;
+        font-family: $font-roboto;
+        margin: 0 auto;
+        color: $white;
+        line-height: 1.75;
+        padding-bottom: 2.5rem;
+        letter-spacing: 0;
+
+          @include media-up(lgx){
+           padding-bottom: 5rem;
+           max-width: 43.75rem;
+        }
+    }
+
+    &__author {
+        &-name {
+            color: $red;
+            font-size: $subheading-font-size;
+            font-weight: 700;
+            letter-spacing: 0.0625rem;
+            margin: 0;
+            padding-bottom: 1.25rem;
+            line-height: 1.25;
+        }
+
+        &-role {
+            color: $white;
+            font-size: $p-font-size;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            line-height: 1.4;
+            font-weight: 400;
+            margin: 0;
+        }
+    }
+}
+
+.single-projects{
+    & .testimonial{
+        padding:5rem 0;
+
+          @include media-down (lgx) {
+                padding:7.5rem 0;
+            }
+        
+    }
+}
