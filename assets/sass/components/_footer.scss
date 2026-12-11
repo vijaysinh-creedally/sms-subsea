@@ -31,10 +31,15 @@
             grid-template-columns: 1.3fr 1fr 1fr;
         }
 
-        // Newsletter hidden: brand on the left, menu on the right
+        // Newsletter hidden: brand on the left, menu on the right, 50/50
+        // from tablets (iPad mini 768px+) up; a tighter gap until desktop.
         &:not(:has(.footer__col--newsletter)) {
-            @include media-up(lg) {
+            @include media-up(md) {
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                column-gap: 2.5rem;
+            }
+
+            @include media-up(lgxx) {
                 column-gap: 5rem;
             }
         }
