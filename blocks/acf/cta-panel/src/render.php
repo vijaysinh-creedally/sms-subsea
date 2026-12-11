@@ -13,190 +13,88 @@ $attrs = get_block_wrapper_attributes(['class' => 'cta-panel position-relative o
 
 $allowed_blocks = ['core/heading', 'core/paragraph', 'core/buttons','core/group'];
 
+// Left: kicker, heading, text and two buttons. Right: company card with
+// address, T/M phone lines and square social links.
 $template = [
-    [
-        'core/group',
-        [
-            'className' => 'container',
-        ],
-        [
-            [
-                'core/group',
-                [
-                    'className' => 'cta-panel__section cta-panel__section--left ani-top ani-fade',
-                ],
-                [
-                    [
-                        'core/heading',
-                        [
-                            'level' => 2,
-                            'content' => "Let's talk",
-                            'className' => 'cta-panel__heading',
-                        ],
-                    ],
-                    [
-                        'core/paragraph',
-                        [
-                            'content' => "Have a project you'd like to discuss with us?",
-                            'className' => 'cta-panel__text',
-                        ],
-                    ],
-                    [
-                        'core/group',
-                        [
-                            'className' => 'cta-panel__contact',
-                        ],
-                        [
-                            [
-                                'core/image',
-                                [
-                                    'className' => 'cta-panel__icon',
-                                    'url' => get_template_directory_uri() . '/assets/images/email.svg',
-                                    'alt' => 'Email Icon',
-                                ],
-                            ],
-                            [
-                                'core/group',
-                                [
-                                    'className' => 'cta-panel__details',
-                                ],
-                                [
-                                    [
-                                        'core/paragraph',
-                                        [
-                                            'content' => '<span class="cta-panel__label">Email:</span>',
-                                            'className' => 'cta-panel__label',
-                                        ],
-                                    ],
-                                    [
-                                        'core/paragraph',
-                                        [
-                                            'content' => '<a href="mailto:sales@smsmarineinteriors.com" class="cta-panel__value">sales@smsmarineinteriors.com</a>',
-                                            'className' => 'cta-panel__value',
-                                        ],
-                                    ],
-                                ],
-                            ],
-                        ],
-                    ],
-                    [
-                        'core/separator',
-                        [
-                            'className' => 'cta-panel__divider is-style-wide',
-                        ],
-                    ],
-                    [
-                        'core/paragraph',
-                        [
-                            'content' => 'Alternatively, send us a message and a member of the team will get back to you as soon as possible.',
-                            'className' => 'cta-panel__inner-text',
-                        ],
-                    ],
-                    [
-                        'core/button',
-                        [
-                            'text' => 'Get in Touch',
-                            'url' => '#contact',
-                            'className' => 'cta-panel__button',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                'core/group',
-                [
-                    'className' => 'cta-panel__section cta-panel__section--right ani-top',
-                ],
-                [
-                    [
-                        'core/heading',
-                        [
-                            'level' => 3,
-                            'content' => 'SMS Group',
-                            'className' => 'cta-panel__company',
-                        ],
-                    ],
-                    [
-                        'core/paragraph',
-                        [
-                            'content' => 'SMS Marine Interiors<br>Empress House, Empress Road<br>Southampton, SO14 0JW<br>United Kingdom',
-                            'className' => 'cta-panel__address',
-                        ],
-                    ],
-                    [
-                        'core/group',
-                        [
-                            'className' => 'cta-panel__contact',
-                        ],
-                        [
-                            [
-                                'core/image',
-                                [
-                                    'className' => 'cta-panel__icon',
-                                    'url' => get_template_directory_uri() . '/assets/images/call.svg',
-                                    'alt' => 'Phone Icon',
-                                ],
-                            ],
-                            [
-                                'core/group',
-                                [
-                                    'className' => 'cta-panel__details',
-                                ],
-                                [
-                                    [
-                                        'core/paragraph',
-                                        [
-                                            'content' => '<span class="cta-panel__label">Tel:</span>',
-                                            'className' => 'cta-panel__label',
-                                        ],
-                                    ],
-                                    [
-                                        'core/paragraph',
-                                        [
-                                            'content' => '<a href="tel:08450130481" class="cta-panel__value">0845 013 0481</a>',
-                                            'className' => 'cta-panel__value',
-                                        ],
-                                    ],
-                                ],
-                            ],
-                        ],
-                    ],
-                    [
-                        'core/group',
-                        [
-                            'className' => 'cta-panel__social',
-                        ],
-                        [
-                            [
-                                'core/image',
-                                [
-                                    'url' => get_template_directory_uri() . '/assets/images/linkedin.svg',
-                                    'alt' => 'LinkedIn',
-                                    'className' => 'cta-panel__social-link',
-                                ],
-                            ],
-                            [
-                                'core/image',
-                                [
-                                    'url' => get_template_directory_uri() . '/assets/images/twitter.svg',
-                                    'alt' => 'Twitter',
-                                    'className' => 'cta-panel__social-link',
-                                ],
-                            ],
-                            [
-                                'core/image',
-                                [
-                                    'url' => get_template_directory_uri() . '/assets/images/instagram.svg',
-                                    'alt' => 'Instagram',
-                                    'className' => 'cta-panel__social-link',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-        ],
-    ],
+    ['core/group', [
+        'className' => 'container',
+    ], [
+        ['core/group', [
+            'className' => 'cta-panel__section cta-panel__section--left ani-top ani-fade',
+        ], [
+            ['core/paragraph', [
+                'content'   => "Let's talk",
+                'className' => 'cta-panel__kicker',
+            ]],
+            ['core/heading', [
+                'level'     => 2,
+                'content'   => 'Your challenge. Our expertise.',
+                'className' => 'cta-panel__heading',
+            ]],
+            ['core/paragraph', [
+                'content'   => 'Contact <a href="mailto:sales@smssubsea.group">sales@smssubsea.group</a> or request a call back and we’ll call you.',
+                'className' => 'cta-panel__text',
+            ]],
+            ['core/buttons', [
+                'className' => 'cta-panel__buttons',
+            ], [
+                ['core/button', [
+                    'text'      => 'Request a call back',
+                    'url'       => '/contact-us/',
+                    'className' => 'cta-panel__button is-style-sms-primary',
+                ]],
+                ['core/button', [
+                    'text'      => 'Email us',
+                    'url'       => 'mailto:sales@smssubsea.group',
+                    'className' => 'cta-panel__button is-style-sms-secondary',
+                ]],
+            ]],
+        ]],
+        ['core/group', [
+            'className' => 'cta-panel__section cta-panel__section--right ani-top',
+        ], [
+            ['core/heading', [
+                'level'     => 3,
+                'content'   => 'SMS Subsea',
+                'className' => 'cta-panel__company',
+            ]],
+            ['core/paragraph', [
+                'content'   => 'Neo House, Riverside Drive,<br>Aberdeen, AB11 7LH',
+                'className' => 'cta-panel__address',
+            ]],
+            ['core/group', [
+                'className' => 'cta-panel__phones',
+            ], [
+                ['core/paragraph', [
+                    'content'   => '<span class="cta-panel__phone-label">T</span><a href="tel:08450130481">0845 013 0481</a>',
+                    'className' => 'cta-panel__phone',
+                ]],
+                ['core/paragraph', [
+                    'content'   => '<span class="cta-panel__phone-label">M</span><a href="tel:07977702552">07977 702 552</a>',
+                    'className' => 'cta-panel__phone',
+                ]],
+            ]],
+            ['core/group', [
+                'className' => 'cta-panel__social',
+            ], [
+                ['core/image', [
+                    'url'       => get_template_directory_uri() . '/assets/images/linkedin.svg',
+                    'alt'       => 'LinkedIn',
+                    'className' => 'cta-panel__social-link',
+                ]],
+                ['core/image', [
+                    'url'       => get_template_directory_uri() . '/assets/images/x.svg',
+                    'alt'       => 'X',
+                    'className' => 'cta-panel__social-link',
+                ]],
+                ['core/image', [
+                    'url'       => get_template_directory_uri() . '/assets/images/instagram.svg',
+                    'alt'       => 'Instagram',
+                    'className' => 'cta-panel__social-link',
+                ]],
+            ]],
+        ]],
+    ]],
 ];
 
 ?>

@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const counter = entry.target;
     const target = parseFloat(counter.getAttribute("data-target"));
 	const unit	= counter.dataset.unit || '';
+
+    // Text values such as "Global" have nothing to count – leave them as they are
+    if (isNaN(target)) {
+      return;
+    }
     let count = 0;
     const increment = target / 100;
 

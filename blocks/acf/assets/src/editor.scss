@@ -1,0 +1,11 @@
+@import '../../../../assets/sass/base/variables';
+@import '../../../../assets/sass/base/mixins';
+
+.assets {
+	&__empty {
+		margin-top: 2rem;
+		font-family: $font-mono;
+		font-size: 0.75rem;
+		color: $rule;
+	}
+}

@@ -17,6 +17,8 @@ $fields = register_extended_field_group([
 		Tab::make('Site Options'),
 		Image::make('Logo')
 			->format('id'),
+		Text::make('Logo Tagline')
+			->helperText('Small line under the header logo, e.g. "Part of the SMS Group". Leave empty to hide.'),
 		
 		Tab::make('Contact Details'),
 		Text::make('Telephone Number'),

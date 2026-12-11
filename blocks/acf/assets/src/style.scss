@@ -1,0 +1,167 @@
+@import '../../../../assets/sass/base/variables';
+@import '../../../../assets/sass/base/mixins';
+
+// Assets: navy band, numbered two-column head, then a row of asset cards
+// (4:3 image, A.01 index, title, text and a mono spec line).
+
+.assets {
+	padding: 5rem 0;
+	background: $navy;
+	color: $white;
+	text-align: left;
+
+	@include media-up(lg) {
+		padding: 6.5rem 0;
+	}
+
+	> .container {
+		@include media-up(xl) {
+			max-width: $content-max-width;
+			box-sizing: content-box;
+		}
+	}
+
+	&__head > .acf-innerblocks-container {
+		@include two-column-head;
+	}
+
+	&__label {
+		@include section-label($red-on-dark);
+		color: $white !important;
+		margin-bottom: 1rem !important;
+
+		@include media-up(lg) {
+			grid-column: 1 !important;
+			grid-row: 1 / span 2;
+			margin-bottom: 0 !important;
+		}
+	}
+
+	&__heading {
+		margin: 0;
+		font-family: $font-raleway;
+		font-size: clamp(1.5rem, 1.1rem + 1vw, 1.875rem);
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: 0;
+		text-transform: none;
+		color: $white;
+	}
+
+	&__intro {
+		margin: 1rem 0 0;
+		font-family: $font-roboto;
+		font-size: 1rem;
+		line-height: 1.7;
+		color: $rule;
+	}
+
+	&__grid {
+		counter-reset: asset;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1.25rem;
+		margin-top: 3rem;
+	}
+
+	&__card {
+		counter-increment: asset;
+		display: flex;
+		flex-direction: column;
+		background: $navy-panel;
+		color: $white;
+		text-decoration: none;
+		transition: transform 0.3s ease;
+
+		&:hover,
+		&:focus-visible {
+			color: $white;
+			transform: translateY(-0.1875rem);
+		}
+	}
+
+	&__media {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		// Empty-image fallback: faint engineering grid
+		background-color: $navy-panel;
+		background-image: linear-gradient(rgba($white, 0.05) 0.0625rem, transparent 0.0625rem), linear-gradient(90deg, rgba($white, 0.05) 0.0625rem, transparent 0.0625rem);
+		background-size: 2.5rem 2.5rem;
+	}
+
+	&__image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: $white; // renders on transparent/white backgrounds stay clean
+	}
+
+	&__body {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.25rem 1.375rem 1.5rem;
+
+		// Figure index: A.01, A.02 …
+		&::before {
+			content: "A." counter(asset, decimal-leading-zero);
+			font-family: $font-mono;
+			font-size: 0.625rem;
+			font-weight: 500;
+			color: $red-on-dark;
+		}
+	}
+
+	&__title {
+		margin: 0;
+		font-family: $font-raleway;
+		font-size: 1.1875rem;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: 0;
+		text-transform: none;
+		color: $white;
+	}
+
+	&__text {
+		flex: 1 1 auto;
+		margin: 0;
+		font-family: $font-roboto;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: $rule;
+	}
+
+	&__meta {
+		margin-top: 0.5rem;
+		padding-top: 0.75rem;
+		border-top: 0.0625rem solid rgba($white, 0.14);
+		font-family: $font-mono;
+		font-size: 0.625rem;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #9DA1B8;
+	}
+
+	&__cta {
+		margin-top: 2.5rem;
+	}
+
+	&__button {
+		@include button-outline-light;
+
+		&::after {
+			content: "\2192";
+			display: inline-block;
+			margin-left: 0.75rem;
+			font-family: $font-roboto;
+			letter-spacing: 0;
+		}
+	}
+}

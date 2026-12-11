@@ -71,9 +71,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const dropdownWrappers = document.querySelectorAll(".dropdown-item-wrapper");
 
-    if (!dropdownWrappers.length) {
-        console.warn("No dropdown-item-wrapper elements found.");
-    } else {
+    // Pages without the form dropdown have nothing to set up
+    if (dropdownWrappers.length) {
 
         function closeAllDropdowns() {
             document.querySelectorAll(".dropdown-item-wrapper.open").forEach(wrapper => {

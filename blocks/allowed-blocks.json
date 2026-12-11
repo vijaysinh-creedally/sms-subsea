@@ -1,5 +1,6 @@
 {
   "core/paragraph": [
+    "sms/assets",
     "sms/benefits",
     "sms/bespoke",
     "sms/careers",
@@ -11,6 +12,7 @@
     "sms/hero-block-secondary",
     "sms/hero-block",
     "sms/inquiry-form",
+    "sms/introduction",
     "sms/locations",
     "sms/mission-statement",
     "sms/overview",
@@ -21,6 +23,7 @@
     "sms/thank-you"
   ],
   "core/heading": [
+    "sms/assets",
     "sms/benefits",
     "sms/bespoke",
     "sms/careers",
@@ -60,6 +63,15 @@
     "sms/introduction",
     "sms/thank-you"
   ],
+  "core/group": [
+    "sms/benefits",
+    "sms/careers",
+    "sms/credibility",
+    "sms/cta-panel",
+    "sms/introduction",
+    "sms/services",
+    "sms/testimonials"
+  ],
   "core/list-item": [
     "sms/bespoke",
     "sms/careers",
@@ -68,12 +80,6 @@
   "core/image": [
     "sms/careers",
     "sms/overview",
-    "sms/testimonials"
-  ],
-  "core/group": [
-    "sms/careers",
-    "sms/cta-panel",
-    "sms/services",
     "sms/testimonials"
   ],
   "core/columns": [

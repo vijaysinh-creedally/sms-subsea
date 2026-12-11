@@ -6,7 +6,12 @@
 // instances saved into post content.
 
 .credibility {
-  padding: 7.5rem 0;
+  padding: 5rem 0;
+
+  @include media-up(lg) {
+    padding: 6.5rem 0;
+  }
+
   background-color: $surface-grey;
   font-family: $font-raleway;
   text-align: left;
@@ -20,7 +25,8 @@
       @include two-column-head;
     }
 
-    & .acf-innerblocks-container p {
+    // Body copy only – the section label (.credibility__title) has its own type
+    & .acf-innerblocks-container p:not(.credibility__title) {
       color: $text-primary !important;
       text-align: left;
       font-family: $font-roboto;
@@ -54,6 +60,37 @@
     margin-bottom: 0 !important;
   }
 
+  // Section heading, e.g. "A proven team with decades of experience"
+  &__heading {
+    margin: 0 !important;
+    font-family: $font-raleway;
+    font-size: clamp(1.5rem, 1.1rem + 1vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-transform: none;
+    color: $text-primary;
+  }
+
+  // Two text columns under the heading
+  &__columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    margin-top: 1.5rem;
+
+    > p {
+      flex: 1 1 18.75rem;
+      margin: 0 !important;
+    }
+  }
+
+  &__wrapper .acf-innerblocks-container &__columns p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: $text-secondary !important;
+  }
+
   // Ruled stat grid: 2 columns, 4 from lg
   &__stats {
     counter-reset: stat;
@@ -69,10 +106,18 @@
     }
   }
 
+  &--cols-3 &__stats {
+    margin-top: 3.5rem;
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   &__stat {
     counter-increment: stat; // on the card, so a hidden index never renumbers the rest
     text-align: left;
-    padding: 0.375rem 1.625rem 1.875rem;
+    padding: 1.25rem 1.5rem 1.75rem;
     border-right: 0.0625rem solid $rule;
     border-bottom: 0.0625rem solid $rule;
     background: $white;
@@ -83,7 +128,7 @@
       display: block;
       margin-bottom: 0.875rem;
       font-family: $font-mono;
-      font-size: 0.6875rem;
+      font-size: 0.625rem;
       color: $text-secondary;
 
       @include media-up(sm) {
@@ -103,6 +148,12 @@
     display: none;
   }
 
+  // Number and its +/″ sit tight together
+  &__value {
+    display: flex;
+    align-items: baseline;
+  }
+
   &__number,
   &__prefix,
   &__plus,
@@ -117,7 +168,8 @@
     font-variant-numeric: tabular-nums;
 
     @include media-up(sm) {
-      font-size: clamp(2.25rem, 1.5rem + 1.5vw, 3.125rem);
+      font-size: clamp(2.25rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1;
     }
   }
 
@@ -133,16 +185,22 @@
     color: $red;
   }
 
+  // Inch mark on "48″": a unit, not an accent
+  &__suffix--unit {
+    color: $navy;
+    font-weight: 300;
+  }
+
   &__label {
     font-family: $font-roboto;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
     text-align: left;
     color: $text-secondary;
-    margin: 0.375rem 0 0;
+    margin: 0.625rem 0 0;
 
     &::first-letter {
       text-transform: uppercase;
@@ -188,6 +246,73 @@
       @include media-up(md) {
         max-height: none;
         width: 100%;
+      }
+    }
+  }
+
+  // Accreditation strip: label + link on the left, a row of logos on the right
+  &__accreditations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2.5rem;
+    max-width: $content-max-width;
+    margin: 1.5rem auto 0;
+    padding: 1.5rem 1.75rem;
+    background: $white;
+    border: 0.0625rem solid $rule;
+
+    &-label {
+      flex: 0 0 11.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      span {
+        font-family: $font-mono;
+        font-size: 0.625rem;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: $text-secondary;
+      }
+
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 2rem;
+        font-family: $font-mono;
+        font-size: 0.625rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $red;
+
+        &:hover {
+          color: $red-hover;
+        }
+      }
+    }
+
+    &-logos {
+      flex: 1 1 35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.125rem 1.75rem;
+
+      @include media-up(md) {
+        justify-content: space-between;
+      }
+
+      img {
+        display: block;
+        width: auto;
+        height: 2.875rem;
+        max-width: 100%;
       }
     }
   }

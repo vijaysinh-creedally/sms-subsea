@@ -23,6 +23,10 @@ $template = [
 		'className' => 'hero__title ani-fade ani-top',
 	]],
 	['core/paragraph', [
+		'placeholder' => 'Lead line, e.g. A reputation for excellence. (leave empty to hide)',
+		'className' => 'hero__lead ani-fade ani-top',
+	]],
+	['core/paragraph', [
 		'placeholder' => 'Dimension line, e.g. Glasgow — UK-wide (leave empty to hide)',
 		'className' => 'hero__text ani-fade ani-top',
 	]],

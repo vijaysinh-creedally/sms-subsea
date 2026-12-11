@@ -149,13 +149,15 @@ $_mq-epsilon: 0.02px !default;
 @mixin section-label($number-color: $red) {
 	counter-increment: section;
 	display: block;
+	width: fit-content;
+	min-width: 9.375rem;
 	margin: 0 !important;
-	padding: 0.875rem 0 0 !important;
+	padding: 0.625rem 0 0 !important;
 	border-top: 0.0625rem solid currentColor !important;
 	font-family: $font-mono !important;
-	font-size: 0.875rem !important;
+	font-size: 0.6875rem !important;
 	font-weight: 500 !important;
-	letter-spacing: 0.08em !important;
+	letter-spacing: 0.12em !important;
 	line-height: 1.4 !important;
 	text-transform: uppercase !important;
 	text-align: left !important;
@@ -172,20 +174,21 @@ $_mq-epsilon: 0.02px !default;
 	}
 }
 
-// Shared button type: Raleway bold, square corners, moderate tracking.
+// Shared button type: Raleway semibold, square corners, wide tracking.
+// 2.75rem (44px) tall: 1.03125rem + 0.6875rem line + 1.03125rem.
 @mixin button-base {
 	display: inline-block;
 	position: relative;
 	overflow: hidden;
-	padding: 0.75rem 2.5rem;
+	padding: 1.03125rem 1.625rem;
 	border: 0;
 	border-radius: 0 !important;
 	box-shadow: none;
 	font-family: $font-raleway;
-	font-size: 0.875rem !important;
-	font-weight: 700 !important;
-	line-height: 1.5rem !important;
-	letter-spacing: 0.1em !important;
+	font-size: 0.6875rem !important;
+	font-weight: 600 !important;
+	line-height: 0.6875rem !important;
+	letter-spacing: 0.16em !important;
 	text-transform: uppercase;
 	text-decoration: none;
 	cursor: pointer;
@@ -201,7 +204,7 @@ $_mq-epsilon: 0.02px !default;
 	&::after {
 		content: "\2192";
 		display: inline-block;
-		margin-left: 0.9em;
+		margin-left: 0.75rem;
 		font-family: $font-roboto;
 		letter-spacing: 0;
 	}
@@ -216,8 +219,10 @@ $_mq-epsilon: 0.02px !default;
 // Hairline outline button for dark backgrounds.
 @mixin button-outline-light {
 	@include button-base;
+	// The 1px border sits inside the 44px height, as in the design
+	padding: calc(1.03125rem - 0.0625rem) calc(1.625rem - 0.0625rem);
 	background: transparent;
-	border: 0.0625rem solid rgba($white, 0.7);
+	border: 0.0625rem solid $white;
 	color: $white !important;
 
 	&:hover,
@@ -247,8 +252,9 @@ $_mq-epsilon: 0.02px !default;
 	@include button-primary;
 	display: inline-flex !important;
 	align-items: center;
-	padding-right: 1.25rem;
-	line-height: 1.5 !important; // 1.3125rem: these wrappers are a touch shorter than link buttons
+	min-height: 2.75rem;
+	padding-top: 0;
+	padding-bottom: 0;
 	overflow: visible;
 
 	.wp-block-button__link {

@@ -13,7 +13,7 @@ $footer_copyright     = get_field('footer_copyright', 'option');
 		<div class="footer__col footer__col--about position-relative">
 			<?php if (!empty($footer_logo['logo'])){ ?>
 				<div class="footer__logo footer__col--about-logo <?php echo empty( $footer_logo['description'] ) ?  'footer__col--about-logo-bottom-space' :''; ?>">
-					<a href="<?= home_url(); ?>">
+					<a href="<?= esc_url( home_url( "/" ) ); ?>">
 						<?php echo wp_get_attachment_image($footer_logo['logo'], 'full', false, ['alt' => esc_attr__('Footer Logo', 'textdomain')]); ?>
 					</a>
 				</div>

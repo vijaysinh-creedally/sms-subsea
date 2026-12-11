@@ -10,17 +10,33 @@
 
 $attrs = get_block_wrapper_attributes(['class' => 'introduction position-relative overflow-hidden w-100']);
 
-$allowed_blocks = ['core/heading', 'core/buttons'];
+$allowed_blocks = ['core/heading', 'core/paragraph', 'core/buttons', 'core/group'];
+
+// Two columns: statement + quote on the left, supporting copy + button on the right.
 $template = [
-    ['core/heading', [
-		'level' => 3,
-        'className' => 'introduction__text ani-top ani-fade',
+    ['core/group', [
+        'className' => 'introduction__main ani-top ani-fade',
+    ], [
+        ['core/paragraph', [
+            'placeholder' => 'Statement…',
+            'className' => 'introduction__text',
+        ]],
+        ['core/paragraph', [
+            'placeholder' => 'Quote line (italic)…',
+            'className' => 'introduction__quote',
+        ]],
     ]],
-    ['core/buttons', [
-		'className' => 'ani-top ani-fade',
-	], [
-        ['core/button', [
-            'className' => 'introduction__button position-relative text-uppercase',
+    ['core/group', [
+        'className' => 'introduction__side ani-top ani-fade',
+    ], [
+        ['core/paragraph', [
+            'placeholder' => 'Supporting copy…',
+            'className' => 'introduction__body',
+        ]],
+        ['core/buttons', [], [
+            ['core/button', [
+                'className' => 'introduction__button position-relative text-uppercase',
+            ]],
         ]],
     ]],
 ];

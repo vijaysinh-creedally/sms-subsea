@@ -1,6 +1,9 @@
 @import '../../../../assets/sass/base/variables';
 @import '../../../../assets/sass/base/mixins';
 
+// Introduction: statement + italic quote on the left, supporting copy and a
+// button on the right. !important beats the inline styles older instances saved.
+
 .introduction {
     text-align: left;
 
@@ -11,10 +14,14 @@
     &__content {
         max-width: $content-max-width;
         margin: 0 auto;
-        padding: 6.5rem 0 !important; // beats the .py-7 utility on the wrapper
+        padding: 5rem 0 !important; // beats the .py-7 utility on the wrapper
 
-        // Short red rule above the statement
-        &::before {
+        @include media-up(lg) {
+            padding: 7rem 0 !important;
+        }
+
+        // Original single-column layout: red rule above the statement
+        &:not(:has(.introduction__main))::before {
             content: "";
             display: block;
             width: 3rem;
@@ -22,27 +29,91 @@
             margin-bottom: 1.75rem;
             background: $red;
         }
+
+        // Two-column layout, only when the new column groups are used
+        > .acf-innerblocks-container:has(> .introduction__main) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem 5rem;
+        }
     }
 
-    // Statement: sentence case, no tracking, on the hero's left edge.
-    // !important beats the uppercase/alignment saved inline on older instances.
+    // Original single-column statement keeps its spacing
+    &__content:not(:has(.introduction__main)) &__text {
+        font-weight: 600;
+        max-width: 54rem;
+        padding-bottom: 2.25rem;
+    }
+
+    &__main {
+        flex: 999 1 32.5rem;
+        min-width: 0;
+
+        // Short red rule above the statement
+        &::before {
+            content: "";
+            display: block;
+            width: 3rem;
+            height: 0.1875rem;
+            margin-bottom: 2rem;
+            background: $red;
+        }
+    }
+
+    &__side {
+        flex: 1 1 21.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.125rem;
+
+        @include media-up(lg) {
+            padding-top: 2.1875rem;
+        }
+
+        > * {
+            margin: 0 !important;
+        }
+
+        .wp-block-buttons {
+            margin-top: 0.625rem !important;
+        }
+    }
+
+    // Statement: sentence case, no tracking
     &__text {
         font-family: $font-raleway;
         color: $text-primary;
-        font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
-        font-weight: 600;
+        font-size: clamp(1.5rem, 1.1rem + 1vw, 1.875rem);
+        font-weight: 500;
         line-height: 1.35;
         letter-spacing: 0 !important;
         text-transform: none !important;
         text-align: left !important;
-        max-width: 54rem;
         margin: 0;
-        padding-bottom: 2.25rem;
+        padding: 0;
 
         > mark {
-            font-weight: 600;
+            font-weight: 500;
             padding: 0;
         }
+    }
+
+    &__quote {
+        margin: 1.75rem 0 0 !important;
+        font-family: $font-raleway;
+        font-size: 1.25rem;
+        font-style: italic;
+        font-weight: 400;
+        line-height: 1.5;
+        color: $text-secondary;
+    }
+
+    &__body {
+        font-family: $font-roboto;
+        font-size: 1rem;
+        line-height: 1.7;
+        letter-spacing: 0;
+        color: $text-secondary;
     }
 
     .wp-block-buttons {

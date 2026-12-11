@@ -67,6 +67,8 @@ $surface-secondary: #F6F3F9;
 $navy: #14162B;
 $navy-deep: #0D0F1F;
 $navy-panel: #1D2038;
+$navy-ink: #07080F;          // footer base
+$text-muted-dark: #9DA1B8;   // small grey text on navy
 $red: $red-5;               // #D4121D – the single accent colour
 $red-hover: #A80E17;
 $red-on-dark: #FF4D5E;      // small red text on navy only (5.5:1 contrast)
@@ -124,7 +126,8 @@ $font-roboto: 'Roboto', sans-serif;
 $font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 // Shared content width – every section starts on the same left edge
-$content-max-width: 70rem;
+$content-max-width: 67rem;   // 1072px text column
+$header-max-width: 70rem;    // 1120px header rule
 
 // scss-docs-start theme-colors-map
 $theme-colors: (

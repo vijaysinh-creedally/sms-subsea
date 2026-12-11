@@ -22,6 +22,10 @@ $logo_url = get_template_directory_uri() . '/assets/images/White.png';
 								echo '<img src="' . esc_url( $logo_url ) . '" alt="'. get_bloginfo('name') . '">';
 							} ?>
 						</a>
+						<?php $logo_tagline = function_exists('get_field') ? get_field('logo_tagline', 'option') : ''; ?>
+						<?php if ( ! empty( $logo_tagline ) ) : ?>
+							<span class="header__tagline"><?php echo esc_html( $logo_tagline ); ?></span>
+						<?php endif; ?>
 						<div class="header__logo-line"></div>
 					</div>
 					<button class="header__toggle" aria-label="Toggle Menu" aria-expanded="false">
